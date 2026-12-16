@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Necessárias só para o RAG. A comparação sem RAG usa apenas a biblioteca padrão.
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.27.1
+huggingface_hub==2.7.0
+numpy==2.5.5
+
+# Usada só para refazer a curadoria a partir dos PDFs originais.
+pypdfium2==5.15.2
