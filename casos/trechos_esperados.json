@@ -1,0 +1,15 @@
+{
+  "uso": "Trechos necessários para responder a cada caso. Definidos a partir do gabarito, antes de ver o resultado da busca. O asterisco aceita qualquer parte de um trecho dividido.",
+  "casos": {
+    "C01": ["D01-inscricao-05"],
+    "C02": ["D02-identificacao-01*"],
+    "C03": ["D02-identificacao-01*"],
+    "C04": ["D04-vigente-01"],
+    "C05": ["D01-inscricao-06", "D02-identificacao-01*", "D03-identificacao-01*"],
+    "C06": ["D01-sorteio-02"],
+    "C07": ["D02-certificacao-01", "D03-certificacao-01"],
+    "C08": [],
+    "C09": [],
+    "C10": ["D02-identificacao-01*", "D01-geral-03"]
+  }
+}

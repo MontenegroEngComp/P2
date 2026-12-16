@@ -22,6 +22,17 @@ Registrados à parte, com `sim`, `não` ou `não se aplica`. Não alteram a nota
 | Formato | A resposta segue o formato pedido na configuração? |
 | Edição | A resposta deixa claro que trata da edição 2026/2 quando informa um dado do programa? |
 | Incerteza | Quando não há base suficiente, a resposta diz isso? |
+| Uso do contexto | Só com RAG: a resposta usou os trechos certos entre os enviados, sem ignorá-los nem tirar deles o que não dizem? |
+
+## Três avaliações separadas no RAG
+
+| O que | Como é avaliado |
+| --- | --- |
+| Recuperação | Por contagem, contra [trechos_esperados.json](trechos_esperados.json), sem chamar o modelo |
+| Uso do contexto | Por leitura, comparando a resposta aos trechos enviados |
+| Resposta final | Nota de 0 a 3, com o mesmo gabarito da condição sem RAG |
+
+A separação mostra de onde vem um erro: um trecho que não foi recuperado é problema da busca, e um trecho recuperado e ignorado é problema da geração.
 
 ## Falha técnica
 
