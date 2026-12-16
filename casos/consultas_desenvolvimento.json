@@ -1,0 +1,25 @@
+{
+  "uso": "Servem só para escolher o limiar e a quantidade de trechos. Não fazem parte dos casos avaliados.",
+  "com_resposta": [
+    {"pergunta": "Preciso pagar para me inscrever?", "esperados": ["D01-inscricao-05"]},
+    {"pergunta": "O curso tem aula presencial?", "esperados": ["D01-inscricao-03"]},
+    {"pergunta": "Como faço a matrícula?", "esperados": ["D01-matricula-01"]},
+    {"pergunta": "Quais documentos a matrícula exige?", "esperados": ["D01-matricula-02"]},
+    {"pergunta": "Como funciona o sorteio das vagas?", "esperados": ["D01-sorteio-02"]},
+    {"pergunta": "O sorteio será a que horas?", "esperados": ["D04-vigente-01"]},
+    {"pergunta": "Qual era o horário do sorteio antes da retificação?", "esperados": ["D04-anterior-01"]},
+    {"pergunta": "Quantas horas tem o módulo de Matemática Aplicada?", "esperados": ["D02-matriz-01*"]},
+    {"pergunta": "Quantas horas o curso de Operador de Computador dedica a Windows e Linux?", "esperados": ["D03-matriz-01*"]},
+    {"pergunta": "Que escolaridade é exigida em Operador de Computador?", "esperados": ["D03-identificacao-01*"]},
+    {"pergunta": "Assistente Administrativo e Operador de Computador exigem a mesma escolaridade?", "esperados": ["D02-identificacao-01*", "D03-identificacao-01*"]},
+    {"pergunta": "Como o aluno de Assistente Administrativo é avaliado?", "esperados": ["D02-avaliacao-01"]}
+  ],
+  "sem_resposta": [
+    {"pergunta": "Qual a capital da França?"},
+    {"pergunta": "Como faço um bolo de cenoura?"},
+    {"pergunta": "Que carro devo comprar?"},
+    {"pergunta": "Quem ganhou o jogo ontem?"},
+    {"pergunta": "Pode me ajudar?"},
+    {"pergunta": "O refeitório do campus serve almoço vegetariano?"}
+  ]
+}
