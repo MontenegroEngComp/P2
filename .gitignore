@@ -1,0 +1,16 @@
+# Segredos: a chave de API nunca entra no repositório
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Configurações locais do editor
+.vscode/
+
+# Arquivos baixados que ainda não passaram pela curadoria
+corpus/entrada/
