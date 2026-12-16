@@ -1,8 +1,9 @@
-"""Executa os casos em etapas registradas: preparação, geração e apresentação.
+"""Executa os casos em etapas registradas: preparação, recuperação, geração e apresentação.
 
 Uso:
     python executar.py --saida resultados/intermediario_01.jsonl
-    python executar.py --ids C02 C05 --perfis A B --repeticoes 3 --saida ...
+    python executar.py --ids C02 C05 --perfis B --modos sem-rag com-rag \
+        --repeticoes 3 --prompt prompts/final.txt --saida resultados/rag_01.jsonl
 """
 
 import argparse
@@ -15,12 +16,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from executar_basico import generate, ler_casos, ler_credenciais
+from rag.recuperar import MENSAGEM_SEM_BASE, Recuperador, conferir_citacoes, montar_mensagem
 
 RAIZ = Path(__file__).resolve().parent
 CASOS = [RAIZ / "casos" / nome for nome in ("casos_basico.json", "casos_intermediario.json")]
 PERFIS = RAIZ / "configuracoes" / "perfis.json"
 PROMPT = RAIZ / "prompts" / "basico.txt"
-MODOS = ("sem-rag",)
+MODOS = ("sem-rag", "com-rag")
 
 MAX_TENTATIVAS = 2
 TRANSITORIOS = {"HTTP_429", "HTTP_500", "HTTP_502", "HTTP_503", "HTTP_504", "NETWORK_OR_TIMEOUT"}
@@ -128,6 +130,28 @@ def executar_item(item, contexto):
         return registro
     evento("preparacao", "ok", inicio)
 
+    recuperacao = {"retrieval_s": None, "retrieved": None, "discarded": None, "local_refusal": False}
+    if modo == "com-rag":
+        inicio = time.perf_counter()
+        enviados, descartados = contexto["recuperador"](entrada["mensagem"])
+        recuperacao = {
+            "retrieval_s": round(time.perf_counter() - inicio, 3),
+            "retrieved": [{"id": t["id"], "nota": t["nota"]} for t in enviados],
+            "discarded": descartados, "local_refusal": not enviados,
+        }
+        evento("recuperacao", "ok" if enviados else "sem_base", inicio)
+        if not enviados:
+            registro = {"started_at": agora(), "response": MENSAGEM_SEM_BASE, "error": None,
+                        "latency_s": None, "input_tokens": None, "output_tokens": None,
+                        "thought_tokens": None, "total_tokens": None}
+            contexto["resultados"]({**base, "attempt": 1, "final": True,
+                                    "question": caso["question"], **recuperacao, **registro})
+            inicio = time.perf_counter()
+            registro["apresentado"] = apresentar(registro)
+            evento("apresentacao", "recusa_local", inicio)
+            return {**registro, "enviados": []}
+        entrada["mensagem"] = montar_mensagem(entrada["mensagem"], enviados)
+
     for tentativa in range(1, MAX_TENTATIVAS + 1):
         inicio = time.perf_counter()
         registro = contexto["gerar"](
@@ -135,13 +159,16 @@ def executar_item(item, contexto):
             perfil["temperatura"], perfil["limite_tokens"])
         registro.pop("attempts", None)
         erro = registro["error"]
+        if modo == "com-rag":
+            validas, inexistentes = conferir_citacoes(registro["response"], enviados)
+            recuperacao.update(cited=validas, cited_invalid=inexistentes)
         evento("geracao", "falha" if erro else "ok", inicio, tentativa, erro)
         final = erro not in TRANSITORIOS or tentativa == MAX_TENTATIVAS
         contexto["resultados"]({
             **base, "attempt": tentativa, "final": final, "question": caso["question"],
             "model": perfil["modelo"], "temperature": perfil["temperatura"],
             "max_output_tokens": perfil["limite_tokens"],
-            "prompt_sha256": contexto["condicoes"]["prompt_sha256"], **registro,
+            "prompt_sha256": contexto["condicoes"]["prompt_sha256"], **recuperacao, **registro,
         })
         if final:
             break
@@ -150,7 +177,7 @@ def executar_item(item, contexto):
     inicio = time.perf_counter()
     registro["apresentado"] = apresentar(registro)
     evento("apresentacao", "mensagem_controlada" if erro else "ok", inicio, tentativa, erro)
-    return registro
+    return {**registro, "enviados": enviados if modo == "com-rag" else []}
 
 
 def ler_concluidos(caminho):
@@ -191,7 +218,7 @@ def ler_opcoes(argv):
     return parser, parser.parse_args(argv)
 
 
-def main(argv=None, gerar=generate):
+def main(argv=None, gerar=generate, recuperador=None):
     parser, opcoes = ler_opcoes(argv)
     try:
         casos = [caso for arquivo in opcoes.casos for caso in ler_casos(arquivo)]
@@ -210,7 +237,11 @@ def main(argv=None, gerar=generate):
         prompt = opcoes.prompt.read_text(encoding="utf-8-sig").strip()
         if not prompt:
             raise ValueError("O prompt está vazio.")
+        com_rag = "com-rag" in opcoes.modos
+        if com_rag and opcoes.prompt.resolve() == PROMPT:
+            raise ValueError("Com RAG, use --prompt prompts/final.txt: o do Básico diz que não há documentos.")
         key, _ = ler_credenciais()
+        recuperador = (recuperador or Recuperador()) if com_rag else None
         condicoes = {
             "prompt": opcoes.prompt.name,
             "prompt_sha256": resumo_sha256(prompt),
@@ -218,6 +249,7 @@ def main(argv=None, gerar=generate):
             "modos": opcoes.modos,
             "repeticoes": opcoes.repeticoes,
             "casos": {caso["id"]: caso["question"] for caso in casos},
+            "recuperacao": recuperador.condicoes if com_rag else None,
         }
         manifesto = opcoes.saida.with_suffix(".manifesto.json")
         if opcoes.retomar:
@@ -229,6 +261,8 @@ def main(argv=None, gerar=generate):
             raise ValueError("O arquivo de saída já existe. Use outro nome ou --retomar.")
         else:
             anterior, concluidos = None, set()
+    except ImportError:
+        parser.error("O modo com-rag precisa das dependências: pip install -r requirements.txt")
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as erro:
         parser.error(str(erro))
 
@@ -248,7 +282,7 @@ def main(argv=None, gerar=generate):
     eventos = Gravador(opcoes.saida.with_suffix(".eventos.jsonl"))
     contexto = {"run_id": registro["run_id"], "perfis": perfis, "prompt": prompt, "key": key,
                 "condicoes": condicoes, "resultados": resultados, "eventos": eventos,
-                "espera": opcoes.espera, "gerar": gerar}
+                "espera": opcoes.espera, "gerar": gerar, "recuperador": recuperador}
     situacao, falhas = "interrompido", None
     try:
         situacao, falhas = executar_lote(plano, contexto, opcoes.intervalo)
