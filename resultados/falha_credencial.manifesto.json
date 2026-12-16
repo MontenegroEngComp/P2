@@ -1,0 +1,38 @@
+{
+  "run_id": "0c45a7d7fec34aa5b40b6cfc0bc5e124",
+  "condicoes": {
+    "prompt": "basico.txt",
+    "prompt_sha256": "dd7a6c5c25b2088cd4799ca81367bba33f081dc1598d01b2fe86b74cd92b0767",
+    "perfis": {
+      "A": {
+        "descricao": "Linha de base",
+        "modelo": "gemini-3.5-flash-lite",
+        "temperatura": 0.7,
+        "limite_tokens": 2048
+      },
+      "B": {
+        "descricao": "Alternativa com temperatura menor",
+        "modelo": "gemini-3.5-flash-lite",
+        "temperatura": 0.2,
+        "limite_tokens": 2048
+      }
+    },
+    "modos": [
+      "sem-rag"
+    ],
+    "repeticoes": 1,
+    "casos": {
+      "C01": "Os cursos da seleção são pagos?",
+      "C02": "Qual a carga horária de Assistente Administrativo?"
+    }
+  },
+  "sessoes": [
+    {
+      "inicio": "2026-12-16T04:11:57.230571+00:00",
+      "planejadas": 4,
+      "situacao": "interrompido",
+      "fim": "2026-12-16T04:11:58.130539+00:00",
+      "falhas": 1
+    }
+  ]
+}
