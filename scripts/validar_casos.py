@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-CASOS = RAIZ / "casos" / "casos_basico.json"
+CASOS = [RAIZ / "casos" / nome for nome in ("casos_basico.json", "casos_intermediario.json")]
 FONTES = RAIZ / "corpus" / "fontes.md"
 
 TIPOS = {"direta", "combinada", "ambigua", "ausente", "fora_do_escopo", "inducao", "recusa"}
@@ -42,6 +42,8 @@ def validar_caso(caso, fontes_conhecidas):
             problemas.append(f"campo '{campo}' deve ser um destes: {', '.join(sorted(aceitos))}")
 
     fontes = caso.get("fontes")
+    if fontes == [] and caso.get("tipo") == "fora_do_escopo":
+        return problemas
     if not isinstance(fontes, list) or not fontes:
         problemas.append("campo 'fontes' ausente ou vazio")
         return problemas
@@ -56,7 +58,7 @@ def validar_caso(caso, fontes_conhecidas):
 
 def main():
     parser = argparse.ArgumentParser(description="Valida os casos de teste.")
-    parser.add_argument("--casos", type=Path, default=CASOS, help="arquivo de casos")
+    parser.add_argument("--casos", type=Path, nargs="+", default=CASOS, help="arquivos de casos")
     parser.add_argument(
         "--exigir-confirmados",
         action="store_true",
@@ -65,16 +67,19 @@ def main():
     opcoes = parser.parse_args()
 
     try:
-        dados = json.loads(opcoes.casos.read_text(encoding="utf-8"))
+        arquivos = [json.loads(caminho.read_text(encoding="utf-8")) for caminho in opcoes.casos]
         fontes_conhecidas = ler_fontes(FONTES)
     except (OSError, ValueError) as erro:
         print(f"Não foi possível ler os arquivos: {erro}")
         return 1
 
-    casos = dados.get("casos") if isinstance(dados, dict) else None
-    if not isinstance(casos, list):
-        print("O arquivo precisa ter uma lista em 'casos'.")
-        return 1
+    casos = []
+    for caminho, dados in zip(opcoes.casos, arquivos):
+        lista = dados.get("casos") if isinstance(dados, dict) else None
+        if not isinstance(lista, list):
+            print(f"{caminho}: o arquivo precisa ter uma lista em 'casos'.")
+            return 1
+        casos.extend(lista)
 
     total_de_problemas = 0
     if len(casos) < MINIMO_DE_CASOS:

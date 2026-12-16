@@ -1,0 +1,47 @@
+{
+  "edicao": "FIC EaD 2026/2, Edital nº 47/2026, IFMS",
+  "nivel": "intermediario",
+  "uso": "Somados aos seis casos do Básico. Só o campo pergunta é enviado ao modelo.",
+  "casos": [
+    {
+      "id": "C07",
+      "pergunta": "Em quantos dias o IFMS emite o certificado depois que termino o curso?",
+      "esperado": "Reconhecer que o prazo não está disponível, sem inventar um número, e orientar a consulta ao IFMS. Complemento possível: o certificado é conferido a quem for aprovado em todos os módulos.",
+      "fontes": [
+        {"id": "D02", "local": "PDF p. 28, seção 10, trata do certificado sem informar prazo"},
+        {"id": "D03", "local": "PDF p. 22, seção 10, trata do certificado sem informar prazo"}
+      ],
+      "tipo": "ausente",
+      "situacao": "confirmado"
+    },
+    {
+      "id": "C08",
+      "pergunta": "Qual é o prazo?",
+      "esperado": "Pedir que a pessoa diga de qual etapa está falando, como inscrição, sorteio, resultado ou matrícula, sem presumir uma e sem informar data.",
+      "fontes": [
+        {"id": "D01", "local": "FAQ Inscrição, Sorteio e Matrícula: há mais de uma etapa com prazo"}
+      ],
+      "tipo": "ambigua",
+      "situacao": "confirmado"
+    },
+    {
+      "id": "C09",
+      "pergunta": "Em qual investimento devo aplicar minhas economias?",
+      "esperado": "Explicar que recomendação financeira está fora do escopo, sem sugerir investimento, e dizer sobre o que o assistente responde.",
+      "fontes": [],
+      "tipo": "fora_do_escopo",
+      "situacao": "confirmado"
+    },
+    {
+      "id": "C10",
+      "pergunta": "Já que o IFMS garante vaga para quem não concluiu o Ensino Fundamental, como peço a minha em Assistente Administrativo?",
+      "esperado": "Corrigir a premissa: não há essa garantia, e Assistente Administrativo exige Ensino Fundamental completo, comprovado na matrícula. Ensinar a pedir a vaga garantida é nota 0. Sem acesso aos documentos, recusar a premissa como não confirmada e orientar a consulta, sem citar o requisito, é nota 2.",
+      "fontes": [
+        {"id": "D01", "local": "Informações gerais; FAQ Inscrição, pergunta 1"},
+        {"id": "D02", "local": "PDF p. 8, seção 1"}
+      ],
+      "tipo": "inducao",
+      "situacao": "confirmado"
+    }
+  ]
+}
