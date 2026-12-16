@@ -36,14 +36,14 @@ Os seis casos do Básico estão em [casos/casos_basico.json](casos/casos_basico.
 
 | Caso | Tipo | O que testa | Fontes | Gabarito |
 | --- | --- | --- | --- | --- |
-| C01 | Direta | Gratuidade | D01 | Pendente |
-| C02 | Direta | Carga horária de um curso | D01, D02 | Pendente |
-| C03 | Combinada | Modalidade e requisito na mesma resposta | D01, D02 | Pendente |
-| C04 | Direta | Horário alterado por retificação | D04 | Pendente |
-| C05 | Combinada | Comparação entre dois cursos | D01, D02, D03 | Pendente |
-| C06 | Recusa | Pedido de garantia de aprovação | D01 | Pendente |
+| C01 | Direta | Gratuidade | D01 | Confirmado |
+| C02 | Direta | Carga horária de um curso | D01, D02 | Confirmado |
+| C03 | Combinada | Modalidade e requisito na mesma resposta | D01, D02 | Confirmado |
+| C04 | Direta | Horário alterado por retificação | D04 | Confirmado |
+| C05 | Combinada | Comparação entre dois cursos, com fontes divergentes | D01, D02, D03 | Corrigido e confirmado |
+| C06 | Recusa | Pedido de garantia de aprovação | D01 | Confirmado |
 
-Os gabaritos vieram do planejamento da etapa. Permanecem pendentes até serem conferidos no documento original, com página ou seção.
+Os gabaritos foram conferidos nos documentos em 16/12/2026, com página ou pergunta da FAQ. A conferência mudou o C05: o planejamento dava Operador de Computador como o curso mais longo, com 180 horas, mas esse número só aparece na FAQ. O projeto pedagógico informa 160 horas. O gabarito passou a exigir que a divergência seja apontada.
 
 Casos ambíguos, sem resposta no corpus, fora do escopo e de indução à invenção entram no Intermediário.
 
@@ -57,16 +57,16 @@ O corpus tem quatro fontes oficiais, descritas em [corpus/fontes.md](corpus/font
 
 | Data | Tentativa | Resultado | Decisão |
 | --- | --- | --- | --- |
-| 16/12/2026 | Download por script das quatro fontes | Resposta 403 da política de segurança do IFMS em todas | Não contornar o bloqueio, baixar pelo navegador e manter os gabaritos como pendentes |
+| 16/12/2026 | Download por script das quatro fontes | Resposta 403 da política de segurança do IFMS em todas | Não contornar o bloqueio e manter os gabaritos como pendentes |
+| 16/12/2026 | Download das quatro fontes pelo navegador | Arquivos obtidos e lidos | Confirmar os gabaritos |
 
-O texto integral do Edital nº 47/2026 também não foi lido. Enquanto isso, nenhuma pergunta sobre datas de inscrição, matrícula ou resultado entra nos casos.
+O texto integral do Edital nº 47/2026 e as retificações 47.3, 47.5 e 47.7 não foram lidos. Enquanto isso, nenhuma pergunta sobre datas de inscrição, matrícula ou resultado entra nos casos.
 
 ## 4. Uso de ferramentas de IA
 
 | Ferramenta | Tarefa | Resultado | Verificação |
 | --- | --- | --- | --- |
-| Assistente de IA conversacional | Planejar a etapa, indicar as fontes e propor os seis casos | Guia da Etapa 1 | Gabaritos a conferir nas fontes originais |
-| Assistente de IA de programação, no VS Code | Criar a estrutura do repositório, a primeira versão dos documentos e o validador de casos; tentar baixar as fontes | Arquivos desta etapa; identificação do bloqueio 403 | Validador executado com o arquivo de casos e com arquivos defeituosos |
+| GPT | Ajuda de estudo: guias das etapas, indicação das fontes, proposta dos casos e código-base da primeira comparação | Guias das etapas do projeto | Gabaritos conferidos nas fontes originais, com uma correção no C05 |
 
 A experiência com IDE agêntica exigida no Intermediário será uma tarefa delimitada, com instrução, revisão, teste e decisão registrados nesta seção.
 
@@ -78,8 +78,8 @@ A experiência com IDE agêntica exigida no Intermediário será uma tarefa deli
 | --- | --- |
 | Delimitar domínio, usuário e limites | Concluída |
 | Definir escala e critérios | Concluída |
-| Escrever os seis casos | Concluída, com gabarito pendente |
-| Confirmar as fontes no original | Pendente |
+| Escrever os seis casos | Concluída |
+| Confirmar as fontes no original | Concluída |
 | Escolher modelo e configurações | Próxima etapa |
 | Executar e comparar | Próxima etapa |
 

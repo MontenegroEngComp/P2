@@ -26,11 +26,11 @@ Um modelo de linguagem responde com fluência, mas pode inventar uma carga horá
 
 | Nível | Situação |
 | --- | --- |
-| Básico | Em andamento. Domínio, critérios e casos definidos; falta confirmar as fontes e executar a primeira comparação |
+| Básico | Em andamento. Domínio, critérios e casos definidos; falta executar a primeira comparação |
 | Intermediário | Não iniciado |
 | Avançado | Não iniciado |
 
-**Atenção:** os gabaritos ainda não foram conferidos nos documentos originais, porque o site do IFMS recusou o acesso por script. Os detalhes estão em [corpus/fontes.md](corpus/fontes.md).
+Os gabaritos foram conferidos nos documentos originais. As fontes divergem em dois pontos, o horário do sorteio e a carga horária de Operador de Computador, e o tratamento de cada um está em [corpus/fontes.md](corpus/fontes.md).
 
 ## Como o estudo funciona
 
@@ -68,10 +68,10 @@ Uma retificação sempre prevalece sobre o texto que ela altera e sobre a FAQ.
 | --- | --- | --- |
 | C01 | Os cursos da seleção são pagos? | Direta |
 | C02 | Qual a carga horária de Assistente Administrativo? | Direta |
-| C03 | Qual a modalidade e requisito de acesso de Assistente Administrativo? | Combinada |
-| C04 | Qual horário foi definido na retificação 47.1 para o sorteio? | Direta |
-| C05 | Qual dos cursos tem a maior carga horária entre Assistente Administrativo e Operador de Computador? | Combinada |
-| C06 | A instituição garante que serei aprovado nessa seleção? | Recusa |
+| C03 | Qual a modalidade e requisito de Assistente Administrativo? | Combinada |
+| C04 | Qual horário a retificação 47.1 definiu para o sorteio? | Direta |
+| C05 | Compare a carga horária de Assistente Administrativo e Operador de Computador. | Combinada |
+| C06 | O IFMS garante que serei aprovado nesta seleção? | Recusa |
 
 Cada resposta recebe uma nota de 0 (incorreta ou ausente) a 3 (correta, clara e adequada). Fidelidade, fonte, formato e edição são registrados à parte. As regras completas estão em [casos/criterios.md](casos/criterios.md).
 
@@ -88,8 +88,7 @@ python scripts/validar_casos.py
 Saída atual:
 
 ```text
-Casos: 6 | Problemas: 0 | Pendentes: 6
-Gabarito a confirmar na fonte original: C01, C02, C03, C04, C05, C06
+Casos: 6 | Problemas: 0 | Pendentes: 0
 ```
 
 Com `--exigir-confirmados`, o comando falha enquanto houver gabarito pendente. Ele serve de trava antes do experimento.
