@@ -1,0 +1,10 @@
+Módulo | Carga horária (h)
+Módulo I: Ambientação em EaD | 10
+Módulo II: Comunicação Empresarial | 15
+Módulo III: Matemática Aplicada | 25
+Módulo IV: Desenvolvimento Pessoal e Profissional | 15
+Módulo V: Práticas Administrativas e Ferramentas de Gestão | 30
+Módulo VI: Informática Aplicada às Práticas Administrativas | 20
+Módulo VII: Logística e Gestão de Estoques | 20
+Módulo VIII: Rotinas Financeiras | 25
+Carga horária total | 160

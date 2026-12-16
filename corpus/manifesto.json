@@ -1,0 +1,186 @@
+{
+  "documentos": {
+    "D01": {
+      "titulo": "Página da seleção FIC EaD 2026/2",
+      "arquivo": "D01.html",
+      "url": "https://selecao.ifms.edu.br/perfil/estudantes/edital-no-47-2026-formacao-inicial-e-continuada-fic-ead-2026-2",
+      "versao": "sem data; ato mais recente listado em 06/08/2026",
+      "edicao": "FIC EaD 2026/2",
+      "acesso": "2026-12-16",
+      "sha256_original": "41ecd95879dc5b539f86c39e5df7fd3d75af098b32254b6087062310d7f3ab2e"
+    },
+    "D02": {
+      "titulo": "Projeto pedagógico de Assistente Administrativo",
+      "arquivo": "D02.pdf",
+      "url": "https://www.ifms.edu.br/centrais-de-conteudo/documentos-institucionais/projetos-pedagogicos/projetos-pedagogicos-dos-cursos-da-educacao-a-distancia/projeto-pedagogico-do-curso-de-formacao-inicial-e-continuada-em-assistente-administrativo-campus-campo-grande.pdf",
+      "versao": "Resolução nº 43, de 19/10/2022",
+      "edicao": "FIC EaD 2026/2",
+      "acesso": "2026-12-16",
+      "sha256_original": "96c9d38a308c5d24f75371a871ced83ef5cb5348e31f1c6040275aa2afb5d5d3"
+    },
+    "D03": {
+      "titulo": "Projeto pedagógico de Operador de Computador",
+      "arquivo": "D03.pdf",
+      "url": "https://www.ifms.edu.br/centrais-de-conteudo/documentos-institucionais/projetos-pedagogicos/projetos-pedagogicos-dos-cursos-da-educacao-a-distancia/projeto-pedagogico-do-curso-de-formacao-inicial-e-continuada-em-operador-de-computador.pdf",
+      "versao": "Resolução nº 2, de 19/01/2022",
+      "edicao": "FIC EaD 2026/2",
+      "acesso": "2026-12-16",
+      "sha256_original": "7161b579312a5393465d4eb152bc3dcf7f8d72fda5c1a9e27fd784d54d5de3b5"
+    },
+    "D04": {
+      "titulo": "Edital nº 47.1/2026, retificação do horário do sorteio",
+      "arquivo": "D04.pdf",
+      "url": "https://selecao.ifms.edu.br/edital/files/edital-no-47-2026-formacao-inicial-e-continuada-fic-ead-2026-2-edital-no-47-1-2026-retifica-o-horario-do-sorteio-eletronico.pdf",
+      "versao": "06/07/2026",
+      "edicao": "FIC EaD 2026/2",
+      "acesso": "2026-12-16",
+      "sha256_original": "d1f56d5131222c0583964059b7e573a3f834647d72feea45a4f32e5f9f149542"
+    }
+  },
+  "secoes": [
+    {
+      "id": "D01-geral",
+      "documento": "D01",
+      "secao": "Informações gerais",
+      "pagina": null,
+      "formato": "paragrafos",
+      "arquivo": "curado/D01-geral.txt",
+      "sha256": "be18902825ee2f0e51857e4aa07b948c3823ed111de90901b56829eef9603117",
+      "blocos": 3
+    },
+    {
+      "id": "D01-inscricao",
+      "documento": "D01",
+      "secao": "FAQ Inscrição",
+      "pagina": null,
+      "formato": "perguntas",
+      "arquivo": "curado/D01-inscricao.txt",
+      "sha256": "16b660cc2dbc60b590c5681048a0d51feda1f33afbc00956f9e46c81a5213992",
+      "blocos": 7
+    },
+    {
+      "id": "D01-sorteio",
+      "documento": "D01",
+      "secao": "FAQ Sorteio",
+      "pagina": null,
+      "formato": "perguntas",
+      "arquivo": "curado/D01-sorteio.txt",
+      "sha256": "3f473b4706be90d2cefb8039f478bad0687d7e22ed3b96d50f0d3133813c5d2f",
+      "blocos": 5
+    },
+    {
+      "id": "D01-matricula",
+      "documento": "D01",
+      "secao": "FAQ Matrícula",
+      "pagina": null,
+      "formato": "perguntas",
+      "arquivo": "curado/D01-matricula.txt",
+      "sha256": "7c1d36c087099bad2386c34120fe55b0c326d9ae15af56d3a9db0c69f63b6f5f",
+      "blocos": 3
+    },
+    {
+      "id": "D02-identificacao",
+      "documento": "D02",
+      "secao": "1. Identificação",
+      "pagina": 8,
+      "formato": "campos",
+      "arquivo": "curado/D02-identificacao.txt",
+      "sha256": "87fbfc1224d42490672f513a08c4b283728cf2b17055016eb1a0a4fe1aa87523",
+      "blocos": 1
+    },
+    {
+      "id": "D02-matriz",
+      "documento": "D02",
+      "secao": "6.5 Matriz curricular",
+      "pagina": 22,
+      "formato": "tabela",
+      "arquivo": "curado/D02-matriz.txt",
+      "sha256": "622e3904afdd220c1d6482a80ad812ee92509a6da3894f98a4640f5f822e943c",
+      "blocos": 1
+    },
+    {
+      "id": "D02-avaliacao",
+      "documento": "D02",
+      "secao": "7. Avaliação da aprendizagem",
+      "pagina": 27,
+      "formato": "texto",
+      "arquivo": "curado/D02-avaliacao.txt",
+      "sha256": "6190b1080454238e280107b98df2e6cddaa5ebb59e348d333b0e8bfc4dafa7cd",
+      "blocos": 1
+    },
+    {
+      "id": "D02-certificacao",
+      "documento": "D02",
+      "secao": "10. Certificação",
+      "pagina": 28,
+      "formato": "texto",
+      "arquivo": "curado/D02-certificacao.txt",
+      "sha256": "2cb7845792db39c7e4204f38af1c91e0705b8b20cdacf159546d61c88dad83cf",
+      "blocos": 1
+    },
+    {
+      "id": "D03-identificacao",
+      "documento": "D03",
+      "secao": "1 Identificação",
+      "pagina": 9,
+      "formato": "campos",
+      "arquivo": "curado/D03-identificacao.txt",
+      "sha256": "9efd4fe1dd35a42adbcf9bc116d3b082cadf404a37733911d252e0b04944187e",
+      "blocos": 1
+    },
+    {
+      "id": "D03-matriz",
+      "documento": "D03",
+      "secao": "6.2 Matriz curricular",
+      "pagina": 17,
+      "formato": "tabela",
+      "arquivo": "curado/D03-matriz.txt",
+      "sha256": "d43d59062efa3fe07ad12f8734ebfd7035ad7437ae4cfca6faa3c99be4516c07",
+      "blocos": 1
+    },
+    {
+      "id": "D03-avaliacao",
+      "documento": "D03",
+      "secao": "7 Avaliação da aprendizagem",
+      "pagina": 21,
+      "formato": "texto",
+      "arquivo": "curado/D03-avaliacao.txt",
+      "sha256": "c48c89cf3eaeb392a86fcf18200e885b914dad9233b0904b17d7715e1f177259",
+      "blocos": 1
+    },
+    {
+      "id": "D03-certificacao",
+      "documento": "D03",
+      "secao": "10 Certificação",
+      "pagina": 22,
+      "formato": "texto",
+      "arquivo": "curado/D03-certificacao.txt",
+      "sha256": "74d8de06116a7c800ea3776f287b32a95c7b57e8da8a6dcef680c1e5d816b44f",
+      "blocos": 1
+    },
+    {
+      "id": "D04-anterior",
+      "documento": "D04",
+      "secao": "Item 4.3, texto anterior",
+      "pagina": 1,
+      "formato": "texto",
+      "arquivo": "curado/D04-anterior.txt",
+      "sha256": "0dec6db5b1ccdcf84b7f124c08eb22c756d87500ee5b44ce5f1d2559bb17290d",
+      "blocos": 1
+    },
+    {
+      "id": "D04-vigente",
+      "documento": "D04",
+      "secao": "Item 4.3, texto retificado",
+      "pagina": 1,
+      "formato": "texto",
+      "arquivo": "curado/D04-vigente.txt",
+      "sha256": "65d31607112c2e79f130f55ee9923f24393331fd5e703c667024760fda618933",
+      "blocos": 1
+    }
+  ],
+  "substituidos": {
+    "D04-anterior-01": "D04-vigente-01",
+    "D01-sorteio-03": "D04-vigente-01"
+  }
+}

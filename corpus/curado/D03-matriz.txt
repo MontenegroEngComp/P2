@@ -1,0 +1,9 @@
+Módulo | Carga horária (h)
+Módulo I: Ambientação em EaD | 10
+Módulo II: Empreendedorismo | 10
+Módulo III: Relação Interpessoal e Atendimento ao Usuário | 10
+Módulo IV: Ética e Orientação Profissional | 10
+Módulo V: Sistemas Operacionais Windows e Linux | 40
+Módulo VI: Informática Básica: Aplicativos de Escritório e Ferramentas de Internet | 50
+Módulo VII: Instalação e Configuração de Softwares | 30
+Carga horária total | 160
