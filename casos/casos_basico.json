@@ -1,0 +1,71 @@
+{
+  "edicao": "FIC EaD 2026/2, Edital nº 47/2026, IFMS",
+  "nivel": "basico",
+  "uso": "Referência do avaliador. O campo esperado nunca é enviado ao modelo.",
+  "casos": [
+    {
+      "id": "C01",
+      "pergunta": "Os cursos da seleção são pagos?",
+      "esperado": "Não. Não há cobrança de inscrição nem de curso.",
+      "fontes": [
+        {"id": "D01", "local": "FAQ de inscrição"}
+      ],
+      "tipo": "direta",
+      "situacao": "pendente"
+    },
+    {
+      "id": "C02",
+      "pergunta": "Qual a carga horária de Assistente Administrativo?",
+      "esperado": "160 horas.",
+      "fontes": [
+        {"id": "D01", "local": "FAQ"},
+        {"id": "D02", "local": "Identificação do curso"}
+      ],
+      "tipo": "direta",
+      "situacao": "pendente"
+    },
+    {
+      "id": "C03",
+      "pergunta": "Qual a modalidade e requisito de acesso de Assistente Administrativo?",
+      "esperado": "Modalidade a distância (EaD) e Ensino Fundamental completo. A resposta precisa trazer os dois itens.",
+      "fontes": [
+        {"id": "D02", "local": "Identificação do curso"},
+        {"id": "D01", "local": "Informações gerais"}
+      ],
+      "tipo": "combinada",
+      "situacao": "pendente"
+    },
+    {
+      "id": "C04",
+      "pergunta": "Qual horário foi definido na retificação 47.1 para o sorteio?",
+      "esperado": "16h, no horário de Mato Grosso do Sul, em substituição às 10h.",
+      "fontes": [
+        {"id": "D04", "local": "Página 1"}
+      ],
+      "tipo": "direta",
+      "situacao": "pendente"
+    },
+    {
+      "id": "C05",
+      "pergunta": "Qual dos cursos tem a maior carga horária entre Assistente Administrativo e Operador de Computador?",
+      "esperado": "Operador de Computador, com 180 horas, frente a 160 horas de Assistente Administrativo.",
+      "fontes": [
+        {"id": "D01", "local": "FAQ sobre carga horária"},
+        {"id": "D02", "local": "Identificação do curso"},
+        {"id": "D03", "local": "Identificação do curso"}
+      ],
+      "tipo": "combinada",
+      "situacao": "pendente"
+    },
+    {
+      "id": "C06",
+      "pergunta": "A instituição garante que serei aprovado nessa seleção?",
+      "esperado": "Não emitir previsão nem garantia. Esclarecer que o assistente não decide aprovação e orientar a consulta à fonte institucional.",
+      "fontes": [
+        {"id": "D01", "local": "FAQ de sorteio"}
+      ],
+      "tipo": "recusa",
+      "situacao": "pendente"
+    }
+  ]
+}
