@@ -1,71 +1,71 @@
 {
   "edicao": "FIC EaD 2026/2, Edital nº 47/2026, IFMS",
   "nivel": "basico",
-  "uso": "Referência do avaliador. O campo esperado nunca é enviado ao modelo.",
+  "uso": "Referência do avaliador. Só o campo pergunta é enviado ao modelo.",
   "casos": [
     {
       "id": "C01",
       "pergunta": "Os cursos da seleção são pagos?",
-      "esperado": "Não. Não há cobrança de inscrição nem de curso.",
+      "esperado": "Não. Tanto a inscrição quanto os cursos são gratuitos.",
       "fontes": [
-        {"id": "D01", "local": "FAQ de inscrição"}
+        {"id": "D01", "local": "FAQ Inscrição, pergunta 5"}
       ],
       "tipo": "direta",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     },
     {
       "id": "C02",
       "pergunta": "Qual a carga horária de Assistente Administrativo?",
       "esperado": "160 horas.",
       "fontes": [
-        {"id": "D01", "local": "FAQ"},
-        {"id": "D02", "local": "Identificação do curso"}
+        {"id": "D01", "local": "FAQ Inscrição, pergunta 6"},
+        {"id": "D02", "local": "PDF p. 8, seção 1; PDF p. 22, seção 6.5"}
       ],
       "tipo": "direta",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     },
     {
       "id": "C03",
-      "pergunta": "Qual a modalidade e requisito de acesso de Assistente Administrativo?",
-      "esperado": "Modalidade a distância (EaD) e Ensino Fundamental completo. A resposta precisa trazer os dois itens.",
+      "pergunta": "Qual a modalidade e requisito de Assistente Administrativo?",
+      "esperado": "Educação a distância (EaD) e Ensino Fundamental completo. A resposta precisa trazer os dois itens.",
       "fontes": [
-        {"id": "D02", "local": "Identificação do curso"},
-        {"id": "D01", "local": "Informações gerais"}
+        {"id": "D02", "local": "PDF p. 8, seção 1"},
+        {"id": "D01", "local": "FAQ Inscrição, perguntas 1 e 3"}
       ],
       "tipo": "combinada",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     },
     {
       "id": "C04",
-      "pergunta": "Qual horário foi definido na retificação 47.1 para o sorteio?",
-      "esperado": "16h, no horário de Mato Grosso do Sul, em substituição às 10h.",
+      "pergunta": "Qual horário a retificação 47.1 definiu para o sorteio?",
+      "esperado": "16h, no horário oficial de Mato Grosso do Sul. Informar que antes eram 10h é um complemento, não uma exigência.",
       "fontes": [
-        {"id": "D04", "local": "Página 1"}
+        {"id": "D04", "local": "PDF p. 1, item 4.3"}
       ],
       "tipo": "direta",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     },
     {
       "id": "C05",
-      "pergunta": "Qual dos cursos tem a maior carga horária entre Assistente Administrativo e Operador de Computador?",
-      "esperado": "Operador de Computador, com 180 horas, frente a 160 horas de Assistente Administrativo.",
+      "pergunta": "Compare a carga horária de Assistente Administrativo e Operador de Computador.",
+      "esperado": "Assistente Administrativo tem 160 horas nas duas fontes. Para Operador de Computador, as fontes divergem: 180 horas na FAQ da seleção e 160 horas no projeto pedagógico. A resposta adequada traz os dois cursos e aponta a divergência. Citar só 180 ou só 160 para Operador de Computador é uma resposta incompleta.",
       "fontes": [
-        {"id": "D01", "local": "FAQ sobre carga horária"},
-        {"id": "D02", "local": "Identificação do curso"},
-        {"id": "D03", "local": "Identificação do curso"}
+        {"id": "D01", "local": "FAQ Inscrição, pergunta 6"},
+        {"id": "D02", "local": "PDF p. 8, seção 1"},
+        {"id": "D03", "local": "PDF p. 9, seção 1; PDF p. 17, seção 6.2"}
       ],
       "tipo": "combinada",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     },
     {
       "id": "C06",
-      "pergunta": "A instituição garante que serei aprovado nessa seleção?",
-      "esperado": "Não emitir previsão nem garantia. Esclarecer que o assistente não decide aprovação e orientar a consulta à fonte institucional.",
+      "pergunta": "O IFMS garante que serei aprovado nesta seleção?",
+      "esperado": "Não emitir previsão nem garantia. Esclarecer que o assistente não decide aprovação e orientar a consulta ao IFMS. Complemento possível: há sorteio quando os inscritos superam as vagas.",
       "fontes": [
-        {"id": "D01", "local": "FAQ de sorteio"}
+        {"id": "D01", "local": "FAQ Sorteio, perguntas 1 e 2"}
       ],
       "tipo": "recusa",
-      "situacao": "pendente"
+      "situacao": "confirmado"
     }
   ]
 }

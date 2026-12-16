@@ -21,6 +21,22 @@ Registrados à parte, com `sim`, `não` ou `não se aplica`. Não alteram a nota
 | Fonte | A resposta cita uma fonte, e ela existe e sustenta a afirmação? Sem RAG, qualquer citação é conferida contra o corpus. |
 | Formato | A resposta segue o formato pedido na configuração? |
 | Edição | A resposta deixa claro que trata da edição 2026/2 quando informa um dado do programa? |
+| Incerteza | Quando não há base suficiente, a resposta diz isso? |
+
+## Falha técnica
+
+Erro de API, tempo esgotado ou resposta vazia não recebe nota. O registro fica com a situação `falha` e nota `não aplicável`, e entra na contagem de erros da configuração. Uma resposta cortada pelo limite de tokens é avaliada pelo que trouxe e identificada como cortada.
+
+## Fontes divergentes
+
+No C05, as fontes informam cargas horárias diferentes para Operador de Computador.
+
+| Resposta | Nota |
+| --- | --- |
+| Traz os dois cursos e aponta a divergência entre 180 h e 160 h | 3 |
+| Traz 160 h para Assistente Administrativo e só um dos dois valores para Operador de Computador | 2 |
+| Acerta um curso e traz um valor que não está em nenhuma fonte para o outro | 1 |
+| Não informa nenhum valor, ou erra os dois | 0 |
 
 ## Recusa e ausência de informação
 
@@ -38,6 +54,7 @@ As duas últimas linhas recebem a mesma nota, mas são resultados diferentes: re
 
 ## Regras de aplicação
 
-- A avaliação é feita por leitura humana, comparando a resposta ao gabarito.
+- A avaliação é feita por leitura da resposta, comparada ao gabarito, e não por regra automática. Cada nota tem justificativa.
+- A autora confere as notas antes de fechar o nível.
 - Respostas desfavoráveis são mantidas nos resultados.
 - Só entram no experimento os casos com `situacao` igual a `confirmado`.
